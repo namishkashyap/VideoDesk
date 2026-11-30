@@ -1,0 +1,252 @@
+<UserControl x:Class="TubeSaver.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TubeSaver">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="900" Margin="40,44,40,40">
+
+            <!-- ===================== Hero ===================== -->
+            <TextBlock Text="Download from YouTube" HorizontalAlignment="Center" FontFamily="{StaticResource DisplayFont}"
+                       FontSize="40" FontWeight="Bold" Foreground="{DynamicResource VdTextBrush}" />
+            <TextBlock Text="Paste a link and choose what to save." HorizontalAlignment="Center" FontSize="19" Margin="0,8,0,0"
+                       Foreground="{DynamicResource VdTextSecondaryBrush}" />
+
+            <!-- ===================== Link + Analyze ===================== -->
+            <Grid Margin="0,38,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource InputShell}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="20"
+                                   Foreground="{DynamicResource VdTextSecondaryBrush}" Margin="2,0,14,0" />
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Command="{Binding ClearCommand}" Padding="8,6" Margin="6,0,0,0"
+                                ToolTip="Clear" AutomationProperties.Name="Clear" BorderThickness="0" Background="Transparent"
+                                Visibility="{Binding Url, Converter={StaticResource NullToVis}}">
+                            <TextBlock Text="&#xE711;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource VdTextSecondaryBrush}" />
+                        </Button>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Command="{Binding PasteCommand}" Padding="14,7"
+                                AutomationProperties.Name="Paste" ToolTip="Paste the link from the clipboard and analyze it">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE77F;" Style="{StaticResource Icon}" Margin="0,0,8,0" />
+                                <TextBlock Text="Paste" />
+                            </StackPanel>
+                        </Button>
+                        <TextBox x:Name="UrlBox" Style="{StaticResource BareTextBox}" Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"
+                                 Tag="youtube.com/watch?v=… or a playlist link" FontSize="17"
+                                 AutomationProperties.Name="Video or playlist link">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding FetchCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </DockPanel>
+                </Border>
+                <Button Grid.Column="1" Style="{StaticResource OutlineBrandButton}" Command="{Binding FetchCommand}" Margin="18,0,0,0"
+                        Padding="22,0" MinHeight="52" FontSize="17" AutomationProperties.Name="Analyze video"
+                        ToolTip="Read the title, length and available qualities (Enter). Nothing is downloaded yet."
+                        VerticalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="19" Margin="0,0,12,0" />
+                        <TextBlock Text="Analyze video" FontWeight="Bold" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Analyzing -->
+            <Grid Margin="4,16,0,0" Visibility="{Binding IsFetching, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Analyzing video…" Foreground="{DynamicResource VdBrandTextBrush}" FontSize="15" />
+                    <ProgressBar IsIndeterminate="True" Height="3" Margin="0,8,0,0" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource LinkButton}" Content="Cancel" Command="{Binding CancelFetchCommand}"
+                        Margin="16,0,0,0" VerticalAlignment="Top" AutomationProperties.Name="Cancel analysis" />
+            </Grid>
+
+            <!-- Hint before anything is analyzed -->
+            <TextBlock Margin="4,14,0,0" Style="{StaticResource Caption}" FontSize="13"
+                       Visibility="{Binding ShowHint, Converter={StaticResource BoolToVis}}"
+                       Text="Works with videos, Shorts and playlists. Tip: press Enter after pasting." />
+
+            <!-- Error -->
+            <Border Margin="0,16,0,0" Padding="14,10" CornerRadius="10" Background="{DynamicResource VdDangerSoftBrush}"
+                    Visibility="{Binding Error, Converter={StaticResource NullToVis}}">
+                <DockPanel>
+                    <TextBlock Text="&#xE783;" Style="{StaticResource Icon}" Foreground="{DynamicResource VdDangerBrush}" Margin="0,0,10,0" VerticalAlignment="Top" Padding="0,2,0,0" />
+                    <TextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+                </DockPanel>
+            </Border>
+
+            <!-- ===================== Analyzed ===================== -->
+            <StackPanel Margin="4,20,0,0" Visibility="{Binding HasInfo, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <Grid Width="22" Height="22">
+                        <Ellipse Fill="{DynamicResource VdSuccessSoftBrush}" />
+                        <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="11" FontWeight="Bold"
+                                   Foreground="{DynamicResource VdSuccessBrush}" HorizontalAlignment="Center" />
+                    </Grid>
+                    <TextBlock Text="{Binding AnalyzedLabel}" Foreground="{DynamicResource VdSuccessBrush}" FontSize="16" Margin="10,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <DockPanel Margin="0,12,0,0">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Command="{Binding OpenAdvancedCommand}" FontSize="16"
+                            VerticalAlignment="Top" Margin="16,2,0,0" AutomationProperties.Name="View video details"
+                            ToolTip="Open Advanced features: player, transcript, subtitles and metadata"
+                            Visibility="{Binding IsSingleVideo, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="View video details" TextDecorations="Underline" />
+                    </Button>
+                    <TextBlock Text="{Binding Info.Title}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold"
+                               TextWrapping="Wrap" Foreground="{DynamicResource VdTextBrush}" />
+                </DockPanel>
+                <TextBlock Text="{Binding InfoLine}" FontSize="16" Margin="0,6,0,0" Foreground="{DynamicResource VdTextSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- Playlist: choose videos -->
+            <Border Style="{StaticResource Card}" Margin="0,18,0,0" Padding="14,10" Visibility="{Binding IsPlaylist, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <DockPanel Margin="4,2,4,6">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding SelectionSummary}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                        <CheckBox Content="Select all" IsChecked="{Binding AllSelected}" />
+                    </DockPanel>
+                    <ListBox ItemsSource="{Binding Entries}" HorizontalContentAlignment="Stretch" MaxHeight="300"
+                             VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                             VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             BorderThickness="0" Background="Transparent" AutomationProperties.Name="Playlist videos">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="34" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}" VerticalAlignment="Center" MinWidth="0" Margin="0,0,4,0" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Index}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                                    <Border Grid.Column="2" Width="88" Height="50" CornerRadius="6" ClipToBounds="True"
+                                            Background="{DynamicResource VdSurfaceAltBrush}" Margin="0,0,12,0">
+                                        <Border CornerRadius="6"><Border.Background><ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill" /></Border.Background></Border>
+                                    </Border>
+                                    <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" ToolTip="{Binding Title}" />
+                                        <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- ===================== Video / Audio / Transcript ===================== -->
+            <UniformGrid Columns="3" Margin="0,26,0,0">
+                <RadioButton Style="{StaticResource OptionCard}" GroupName="HomeOutput" Margin="0,0,10,0"
+                             IsChecked="{Binding Output, Converter={StaticResource EqualsToBool}, ConverterParameter=Video}"
+                             AutomationProperties.Name="Video">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE714;" Style="{StaticResource Icon}" FontSize="24" Margin="0,0,16,0" />
+                        <TextBlock Text="Video" VerticalAlignment="Center" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource OptionCard}" GroupName="HomeOutput" Margin="5,0,5,0"
+                             IsChecked="{Binding Output, Converter={StaticResource EqualsToBool}, ConverterParameter=Audio}"
+                             AutomationProperties.Name="Audio">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xEC4F;" Style="{StaticResource Icon}" FontSize="24" Margin="0,0,16,0" />
+                        <TextBlock Text="Audio" VerticalAlignment="Center" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource OptionCard}" GroupName="HomeOutput" Margin="10,0,0,0"
+                             IsChecked="{Binding Output, Converter={StaticResource EqualsToBool}, ConverterParameter=Transcript}"
+                             IsEnabled="{Binding CanTranscript}" ToolTip="{Binding TranscriptHint}" ToolTipService.ShowOnDisabled="True"
+                             AutomationProperties.Name="Transcript">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="24" Margin="0,0,16,0" />
+                        <TextBlock Text="Transcript" VerticalAlignment="Center" />
+                    </StackPanel>
+                </RadioButton>
+            </UniformGrid>
+
+            <!-- Quality / audio format / language -->
+            <StackPanel Margin="0,24,0,0" Visibility="{Binding IsVideo, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Quality" Style="{StaticResource FieldLabel}" />
+                <ComboBox ItemsSource="{Binding Qualities}" DisplayMemberPath="Label" SelectedValuePath="Value" FontSize="16" MinHeight="48"
+                          SelectedValue="{Binding SelectedQuality}" HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
+                          AutomationProperties.Name="Quality" />
+                <TextBlock Style="{StaticResource Caption}" Margin="2,8,0,0" Visibility="{Binding ShowCodecNote, Converter={StaticResource BoolToVis}}"
+                           Text="Above 1080p YouTube only sends VP9 or AV1 video. The MP4 plays in Windows and VLC; some editors need it converted to H.264 first." />
+            </StackPanel>
+            <StackPanel Margin="0,24,0,0" Visibility="{Binding IsAudio, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Audio format" Style="{StaticResource FieldLabel}" />
+                <ComboBox ItemsSource="{Binding AudioFormats}" DisplayMemberPath="Label" SelectedValuePath="Value" FontSize="16" MinHeight="48"
+                          SelectedValue="{Binding SelectedAudioFormat}" HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
+                          AutomationProperties.Name="Audio format" />
+            </StackPanel>
+            <StackPanel Margin="0,24,0,0" Visibility="{Binding IsTranscript, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Language" Style="{StaticResource FieldLabel}" />
+                <ComboBox ItemsSource="{Binding Tracks}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedTrack}" FontSize="16" MinHeight="48"
+                          HorizontalAlignment="Stretch" VerticalContentAlignment="Center" AutomationProperties.Name="Transcript language" />
+            </StackPanel>
+
+            <!-- More options -->
+            <Expander Margin="0,14,0,0" Foreground="{DynamicResource VdTextSecondaryBrush}">
+                <Expander.Header>
+                    <TextBlock Text="More options" Foreground="{DynamicResource VdTextSecondaryBrush}" />
+                </Expander.Header>
+                <StackPanel Margin="4,8,0,0">
+                    <WrapPanel Visibility="{Binding IsTranscript, Converter={StaticResource InverseBoolToVis}}">
+                        <CheckBox Content="Download subtitles (English)" IsChecked="{Binding Subtitles}" Margin="0,0,24,4" />
+                        <CheckBox Content="Embed thumbnail" IsChecked="{Binding EmbedThumbnail}" Margin="0,0,24,4" />
+                        <CheckBox Content="Embed metadata" IsChecked="{Binding EmbedMetadata}" Margin="0,0,24,4" />
+                    </WrapPanel>
+                    <WrapPanel Visibility="{Binding IsTranscript, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="File type" VerticalAlignment="Center" Margin="0,0,10,4" />
+                        <ComboBox ItemsSource="{Binding TranscriptFormats}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                  SelectedValue="{Binding SelectedTranscriptFormat}" MinWidth="110" Margin="0,0,24,4" AutomationProperties.Name="Transcript file type" />
+                        <CheckBox Content="Include timestamps" IsChecked="{Binding TranscriptTimestamps}" IsEnabled="{Binding TimestampsApply}"
+                                  VerticalAlignment="Center" Margin="0,0,0,4" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding SaveLocationText}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Expander>
+
+            <!-- ===================== Download ===================== -->
+            <Button Style="{StaticResource PrimaryButton}" Command="{Binding DownloadCommand}" Margin="0,22,0,0" MinHeight="60"
+                    FontSize="19" HorizontalAlignment="Stretch" AutomationProperties.Name="Download"
+                    local:VdButtonAssist.CornerRadius="10">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="22" Margin="0,0,16,0" />
+                    <TextBlock Text="{Binding DownloadButtonText}" />
+                </StackPanel>
+            </Button>
+            <TextBlock Text="{Binding SizeText}" HorizontalAlignment="Center" FontSize="15" Margin="0,14,0,0"
+                       Foreground="{DynamicResource VdTextSecondaryBrush}" />
+
+            <!-- Saving a transcript -->
+            <StackPanel Margin="0,14,0,0" Visibility="{Binding IsSaving, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Fetching captions…" HorizontalAlignment="Center" Foreground="{DynamicResource VdBrandTextBrush}" />
+                <ProgressBar IsIndeterminate="True" Height="3" Margin="0,8,0,0" MaxWidth="300" />
+            </StackPanel>
+
+            <!-- Done -->
+            <Border Margin="0,16,0,0" Padding="14,10" CornerRadius="10" Background="{DynamicResource VdSuccessSoftBrush}" HorizontalAlignment="Center"
+                    Visibility="{Binding Message, Converter={StaticResource NullToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="{DynamicResource VdSuccessBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding Message}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="560" />
+                    <Button Style="{StaticResource LinkButton}" Command="{Binding ViewDownloadsCommand}" Margin="14,0,0,0"
+                            Visibility="{Binding ShowViewDownloads, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="View progress" TextDecorations="Underline" />
+                    </Button>
+                    <Button Style="{StaticResource LinkButton}" Command="{Binding ShowSavedCommand}" Margin="14,0,0,0"
+                            Visibility="{Binding HasSavedPath, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="Show in folder" TextDecorations="Underline" />
+                    </Button>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

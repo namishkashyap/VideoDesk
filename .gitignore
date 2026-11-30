@@ -1,0 +1,18 @@
+# build caches and intermediates
+/.build/
+**/bin/
+**/obj/
+
+# published app and everything it creates at runtime
+/app/
+/dist/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+android/keystore/
+*.jks
+*.keystore

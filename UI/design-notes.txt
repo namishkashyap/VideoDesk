@@ -1,0 +1,29 @@
+Video downloader UI references
+
+homepage.png
+  Simple downloader with Analyze video, a compact result summary, Video / Audio /
+  Transcript choices, quality selection, and a download action.
+
+advanced-section.png
+  Latest advanced workspace with video context, Transcript / Subtitles / Metadata
+  tabs, timestamp search, copy text, and transcript export controls.
+
+Analyze video behavior in the desktop app
+  The download page retrieves title, channel, duration, thumbnail, and best quality.
+  Advanced features and View video details analyze the current link in the existing
+  detailed Study workspace, including metadata, engagement, tags, and caption details.
+  Back to downloader returns to the download page. Editing the link clears the old
+  result and cancels any pending analysis. Analysis has loading, cancel, and error states.
+
+The PNG files are design references. The existing desktop UI now exposes the analysis
+and navigation controls; it has not been fully restyled to match these PNGs.
+
+Image generation mode: built-in imagegen.
+Advanced-section image: retained from the latest generated advanced workspace.
+Homepage final generation prompt:
+
+Use case: ui-mockup
+Asset type: ONE full standalone desktop app homepage, landscape 16:10 screenshot. Edit the provided design reference by extracting and expanding its LEFT simple-downloader design into a complete full-width app screen, and adding a functional-looking Analyze video action. Preserve its refined light theme and indigo accent, VideoDesk branding, white surfaces, navy text, fine borders, simple icons, gentle corner radii. The right advanced window is not shown; it is reached by a quiet Advanced features button at the upper right.
+Layout: small VideoDesk logo upper left, outlined Advanced features button upper right. Lots of clean whitespace. Center a compact form about 680px wide in the viewport. Heading 'Download from YouTube', helper 'Paste a link and choose what to save.' Next row a URL input 'youtube.com/watch?v=mountainjourney' with link icon and embedded Paste action, followed by an indigo-outlined button 'Analyze video'. Make this action clearly readable. Beneath it a tiny mint check label 'Video analyzed'. Then a very small clean inline result summary: bold title 'A Journey Through the Mountains', secondary line 'Outdoor Stories · 12:48 · Up to 1080p'. Analysis retrieves title, channel, duration, and available quality; the summary stays compact. Next three equal selectable buttons 'Video', 'Audio', 'Transcript', with Video selected in soft indigo. Then a label 'Quality' with dropdown '1080p · Full HD'. A full-width solid indigo primary button 'Download video'. Beneath it tiny gray 'MP4 · About 148 MB'. A small quiet link beside the analyzed-video summary 'View video details' opens Advanced features. No other features on this homepage.
+Constraints: only ONE homepage screenshot, no second window, no design labels outside app, no large video player or preview, no sidebar, no transcript list, no charts, no queue, no metadata cards, no marketing graphics. Preserve the prior simple design while including Analyze video and a clear compact display of the fetched video details. Accurate spelling, readable text, superb alignment, breathing room and realistic UI proportions. No watermark, no device frame, no perspective.
+

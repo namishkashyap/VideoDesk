@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    VideoDesk-Setup.exe: a per-user installer (no admin rights needed).
+    Targets .NET Framework 4.8, which ships with every Windows 10 and 11 PC, so Setup itself runs
+    anywhere. The app it installs is a self-contained build that doesn't need .NET installed.
+
+    Built by ..\..\build.ps1 -Installer, which passes the app payload as PayloadZip.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>VideoDesk-Setup</AssemblyName>
+    <RootNamespace>TubeSaverSetup</RootNamespace>
+    <Product>VideoDesk</Product>
+    <AssemblyTitle>VideoDesk Setup</AssemblyTitle>
+    <Version>1.1.0</Version>
+    <ApplicationIcon>..\TubeSaver\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <EmbeddedResource Include="..\TubeSaver\app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PayloadZip)' != ''">
+    <EmbeddedResource Include="$(PayloadZip)" LogicalName="payload.zip" />
+  </ItemGroup>
+
+</Project>
