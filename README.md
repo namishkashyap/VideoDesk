@@ -1,9 +1,71 @@
 # VideoDesk for Windows and Android
 
-A small app that downloads YouTube videos and audio, up to 4K/8K, and lets you study any video or channel like a creator: views, engagement, outliers, tags, transcripts. No ads, no analytics, no
+![VideoDesk on Windows and Android](docs/banner.png)
+
+A small app that downloads YouTube videos, audio, transcripts, subtitles and thumbnails, up to 4K/8K, and lets you
+study any video or channel like a creator: views, engagement, outliers, tags, transcripts. No ads, no analytics, no
 servers. It drives [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg locally, on a Windows PC or an Android phone.
 
-> Only download videos you own or have permission to use.
+> [!NOTE]
+> **This is a fun side project, made for testing and learning.** It isn't a commercial product, isn't affiliated
+> with YouTube or Google, and comes with no warranty or support. Only download videos you own or have permission to use.
+
+## Download
+
+Every file is on the **[latest release](https://github.com/namishkashyap/VideoDesk/releases/latest)** page. Pick the
+one for your device:
+
+| Platform | Download | Size | Needs |
+|----------|----------|------|-------|
+| **Windows** | [**VideoDesk-Setup-1.1.0.exe**](https://github.com/namishkashyap/VideoDesk/releases/latest/download/VideoDesk-Setup-1.1.0.exe) | 76 MB | Windows 10 or 11, 64-bit |
+| **Android** (most phones) | [**VideoDesk-1.1.0-arm64-v8a.apk**](https://github.com/namishkashyap/VideoDesk/releases/latest/download/VideoDesk-1.1.0-arm64-v8a.apk) | 54 MB | Android 8.0 or newer, 64-bit |
+| Android, older 32-bit phones | [VideoDesk-1.1.0-armeabi-v7a.apk](https://github.com/namishkashyap/VideoDesk/releases/latest/download/VideoDesk-1.1.0-armeabi-v7a.apk) | 47 MB | Android 8.0 or newer |
+| Android, not sure which | [VideoDesk-1.1.0-universal.apk](https://github.com/namishkashyap/VideoDesk/releases/latest/download/VideoDesk-1.1.0-universal.apk) | 192 MB | Any Android 8.0+ device |
+| Android emulator, x86 tablets | [x86_64](https://github.com/namishkashyap/VideoDesk/releases/latest/download/VideoDesk-1.1.0-x86_64.apk) · [x86](https://github.com/namishkashyap/VideoDesk/releases/latest/download/VideoDesk-1.1.0-x86.apk) | 56 MB / 52 MB | Android 8.0 or newer |
+| **macOS** | Not available yet | | There's no Mac version yet. |
+
+### Install on Windows
+
+1. Download **VideoDesk-Setup-1.1.0.exe** and run it. No admin rights needed.
+2. Windows may say *"Windows protected your PC"*, because Setup isn't code-signed. Click **More info → Run anyway**.
+3. Click **Install**, then start VideoDesk from the Start menu.
+
+The first start downloads ffmpeg and deno into the app's folder if the PC doesn't already have them (about 135 MB).
+More details are in [Install it on any PC](#install-it-on-any-pc).
+
+### Install on Android
+
+1. Open this page on the phone and tap the **arm64-v8a** APK. If it says the app isn't compatible, use the
+   **universal** one.
+2. Open the downloaded file. When asked, allow your browser or file manager to **Install unknown apps**.
+3. Tap **Install**. If Play Protect warns that the app is unknown, tap **More details → Install anyway**.
+
+The first start unpacks the download engine, which takes about half a minute. To get a link into the app, use
+**Share → VideoDesk** in the YouTube app, or paste it on the Home page.
+
+### macOS
+
+There's no Mac version yet. The Windows app is built with WPF, which only runs on Windows.
+
+## Screenshots
+
+| Windows: Home | Windows: Advanced features |
+|---|---|
+| ![Windows home page](docs/screenshots/windows-home.png) | ![Windows Advanced features page](docs/screenshots/windows-advanced.png) |
+
+| Android: Home | Android: Advanced |
+|---|---|
+| <img src="docs/screenshots/android-home.png" width="300" alt="Android home page"> | <img src="docs/screenshots/android-advanced.png" width="300" alt="Android Advanced page"> |
+
+## Get the source code
+
+```bash
+git clone https://github.com/namishkashyap/VideoDesk.git
+cd VideoDesk
+```
+
+Or click **Code → Download ZIP** at the top of the repository page. To build the apps yourself, see
+[Building from source](#building-from-source) (Windows) and [Android](#android) (APKs).
 
 ## Android
 
@@ -19,7 +81,7 @@ some tablets) and a `universal` one (any device, 192 MB). Android 8.0 or newer.
   the description. A playlist or channel link lists its videos; tap one to open it.
 - **Downloads:** progress, cancel, retry. Progress also shows as a notification, and downloads continue in the background.
 - **History, Settings:** open, share or delete past downloads; **Update yt-dlp** (stable or nightly), default format and quality, theme.
-- Files go to **Downloads/VideoDesk** (`Video`, `Audio`, `Transcripts`, `Subtitles`). No storage permission is needed on Android 10+.
+- Files go to **Downloads/VideoDesk** (`Video`, `Audio`, `Transcripts`, `Subtitles`, `Thumbnails`). No storage permission is needed on Android 10+.
 - On first start the app unpacks its download engine (Python, ffmpeg and QuickJS for YouTube's JavaScript checks,
   from [youtubedl-android](https://github.com/yausername/youtubedl-android)) and updates yt-dlp to the latest
   version. It then checks for a newer yt-dlp once a day.
@@ -104,6 +166,7 @@ Youtube Downloader Tool\
 ├── android\              ← Android app source (Kotlin, Jetpack Compose)
 ├── build.ps1             ← builds src into app\ (and dist\ with -Installer)
 ├── build-android.ps1     ← builds the Android APKs into dist\android
+├── docs\                 ← README banner and screenshots (tools-src\make-banner.ps1 rebuilds the banner)
 ├── tools-src\            ← dev helpers (icon generator, UI screenshot scripts)
 └── .build\               ← build caches (safe to delete)
 ```

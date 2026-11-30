@@ -227,12 +227,37 @@ only change was this log's auto-refreshed token table. Added this entry and push
 
 **Tokens:** request #20 in the table below.
 
+## 14. Screenshots, banner, "fun project" note and clear download options
+
+**You asked:** add app screenshots to the GitHub page, with one used as its thumbnail; give proper download options
+for Android, macOS and Windows; and say that this is just a testing and fun project.
+
+**Claude did:**
+- Took real screenshots. Windows (Home, and Advanced with a transcript) came from the running app. Android (Home, and
+  Advanced) came from the test emulator, because the Pixel 7a was locked and wasn't touched. They're saved in
+  `docs\screenshots\`.
+- New `tools-src\make-banner.ps1` builds `docs\banner.png`, a 1600×860 banner with the logo, the tagline, Windows and
+  Android chips, the "fun side project" line and the Windows and Android screenshots. It's at the top of the README.
+- Created GitHub release **v1.1.0** (https://github.com/namishkashyap/VideoDesk/releases/tag/v1.1.0) with
+  `VideoDesk-Setup-1.1.0.exe` and the five APKs (arm64-v8a, armeabi-v7a, universal, x86_64 and x86). Its notes
+  include a "Which file do I download?" table and the fun-project note.
+- README: banner; a note that this is a fun side project for testing and learning, not affiliated with YouTube, with
+  no warranty; a **Download** table with direct links per platform; step-by-step install for Windows and Android; a
+  screenshots section; and **Get the source code** (git clone or Download ZIP). Also added `Thumbnails` and `docs\`
+  where the README lists folders.
+- **macOS:** there is no Mac app (the Windows app is WPF, which only runs on Windows), so the README and release say
+  "Not available yet" rather than linking to something that doesn't exist. A Mac version would be a separate port.
+- The repo is still **private**, so the download links only work for the account owner until it's made public.
+  Its visibility wasn't changed.
+
+**Tokens:** request #21 in the table below.
+
 ---
 
 ## Token usage
 
 <!-- TOKENS:START (updated automatically after every reply; do not edit by hand) -->
-_Last updated: 2026-11-30 17:06_
+_Last updated: 2026-11-30 17:07_
 
 | # | Request | Model calls | Input | Cache write | Cache read | Output | Total |
 |---|---------|------------:|------:|------------:|-----------:|-------:|------:|
@@ -255,5 +280,6 @@ _Last updated: 2026-11-30 17:06_
 | 17 | The user opened the file d:\Personal work\Youtube Downloader Tool\WORK... | 8 | 16 | 9,679 | 6,672,655 | 2,766 | 6,685,116 |
 | 18 | this app, there is the option to download thumbnail | 9 | 18 | 12,738 | 7,612,473 | 7,942 | 7,633,171 |
 | 19 | phone is unlocked now, test it | 10 | 20 | 14,498 | 8,589,522 | 3,995 | 8,608,035 |
-| | **Session total** | 360 | 728 | 1,791,436 | 161,900,120 | 573,962 | 164,266,246 |
+| 20 | Now what I want you to do is just push this code to GitHub. Create a n... | 4 | 8 | 1,922 | 3,474,628 | 1,681 | 3,478,239 |
+| | **Session total** | 364 | 736 | 1,793,358 | 165,374,748 | 575,643 | 167,744,485 |
 <!-- TOKENS:END -->
