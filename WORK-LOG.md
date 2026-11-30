@@ -153,7 +153,10 @@ and push the code. (The first message was interrupted; "you can build." confirme
 - **C: drive:** the emulator wrote a 16-byte `.emulator_console_auth_token` into the user profile. It was deleted,
   and `android-emulator.ps1` now redirects the profile folder. A Google tool touched
   `AppData\Local\cloud-code` (no files changed). Nothing else was written to C:.
-- **GitHub:** see the next lines of this entry.
+- **GitHub:** created the **private** repository https://github.com/namishkashyap/VideoDesk and pushed `main`
+  (106 files: Windows and Android source, scripts, README, UI mockups, this log). Commits use the GitHub
+  no-reply address, set for this repo only. The Gradle wrapper was added so the Android app builds from a fresh
+  clone. Not pushed: build output, APKs and installers (`dist\`), `.build\`, and the Android signing key.
 
 **Tokens:** requests #13–#15 in the table below.
 
