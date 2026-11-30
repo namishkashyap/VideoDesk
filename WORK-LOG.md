@@ -201,12 +201,28 @@ debugging with a pairing code. Nothing was installed and no files changed.
 
 **Tokens:** request #18 in the table below.
 
+## 12. Test the thumbnail download on the unlocked phone
+
+**You asked:** the phone is unlocked now; test the thumbnail feature.
+
+**Claude did:**
+- Checked first that the phone was unlocked (keyguard not showing, screen awake), opened VideoDesk, and confirmed it
+  was in front before every tap.
+- Analyzed the Rick Astley video on Home: "Video analyzed · Rick Astley · 3:33 · Up to 4K", with **Save thumbnail**
+  shown next to "View video details".
+- Tapped Save thumbnail: the "Thumbnail saved" toast appeared, and the file
+  `Download/VideoDesk/Thumbnails/Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster) [dQw4w9WgXcQ].jpg`
+  (65 KB) is on the phone. Copied to the PC, it is a full **1280 × 720** image. No crashes.
+- The test left that one thumbnail on the phone. Screenshots are in `.build\screens\pixel-4…6*.png`.
+
+**Tokens:** request #19 in the table below.
+
 ---
 
 ## Token usage
 
 <!-- TOKENS:START (updated automatically after every reply; do not edit by hand) -->
-_Last updated: 2026-11-30 16:53_
+_Last updated: 2026-11-30 17:03_
 
 | # | Request | Model calls | Input | Cache write | Cache read | Output | Total |
 |---|---------|------------:|------:|------------:|-----------:|-------:|------:|
@@ -227,5 +243,6 @@ _Last updated: 2026-11-30 16:53_
 | 15 | you can build. | 95 | 190 | 798,388 | 67,996,892 | 148,523 | 68,943,993 |
 | 16 | Can you access my phone now? Let's check once. | 6 | 12 | 2,982 | 4,970,340 | 2,124 | 4,975,458 |
 | 17 | The user opened the file d:\Personal work\Youtube Downloader Tool\WORK... | 8 | 16 | 9,679 | 6,672,655 | 2,766 | 6,685,116 |
-| | **Session total** | 341 | 690 | 1,764,200 | 145,698,125 | 562,025 | 148,025,040 |
+| 18 | this app, there is the option to download thumbnail | 9 | 18 | 12,738 | 7,612,473 | 7,942 | 7,633,171 |
+| | **Session total** | 350 | 708 | 1,776,938 | 153,310,598 | 569,967 | 155,658,211 |
 <!-- TOKENS:END -->
