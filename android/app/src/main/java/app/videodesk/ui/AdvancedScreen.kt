@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Link
@@ -302,6 +303,9 @@ private fun VideoInfoBlock(vm: AdvancedViewModel, video: MediaInfo, onDownload: 
             TextButton(onClick = { onDownload(video.url) }) {
                 Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Download")
             }
+        }
+        TextButton(onClick = vm::saveThumbnail, enabled = vm.working == null) {
+            Icon(Icons.Outlined.Image, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Save thumbnail")
         }
         vm.working?.let {
             Text(it, color = c.brandText, fontSize = 14.sp)

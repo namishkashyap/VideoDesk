@@ -160,12 +160,53 @@ and push the code. (The first message was interrupted; "you can build." confirme
 
 **Tokens:** requests #13–#15 in the table below.
 
+## 9. "Can you access my phone now?"
+
+**You asked:** check whether the phone is reachable now.
+
+**Claude did:** restarted adb and listed the USB devices Windows sees. The phone isn't on USB: only the Logitech
+receiver, a keyboard, the webcam, USB hubs and the Bluetooth adapter are. The OnePlus 6T is paired over Bluetooth
+only, which adb can't use. Explained two ways to connect it: USB debugging with a data cable, or Wi-Fi wireless
+debugging with a pairing code. Nothing was installed and no files changed.
+
+**Tokens:** request #16 in the table below.
+
+## 10. "Now can you see the [phone]?"
+
+**You asked:** check again whether the phone is connected.
+
+**Claude did:**
+- adb now sees a **Google Pixel 7a** (Android 17, arm64-v8a) connected by USB with debugging allowed.
+- Installed `VideoDesk-1.1.0-arm64-v8a.apk` and launched it, with no crashes.
+- Ran one check on the phone: analyzing "Me at the zoo" showed "Video analyzed · jawed · 0:19 · Up to 240p".
+  Nothing was downloaded to the phone. Screenshots are in `.build\screens\pixel-*.png`.
+
+**Tokens:** request #17 in the table below.
+
+## 11. Thumbnail download option
+
+**You asked:** an option in the app to download a video's thumbnail.
+
+**Claude did:**
+- The Windows app already had it (Advanced features → Save thumbnail). Added it to the **Android** app:
+  - A **Save thumbnail** button on Home, next to "View video details", after a video is analyzed.
+  - A **Save thumbnail** button on the Advanced page.
+  - It saves the largest size YouTube has (maxresdefault 1280×720, falling back to sddefault, hqdefault, then
+    mqdefault) to `Downloads/VideoDesk/Thumbnails/<title> [id].jpg`, with Open and Share links and a "Thumbnail
+    saved" toast.
+  - New `core/ThumbnailSaver.kt`, plus `MediaSaver.saveBytes` and image MIME types.
+- Rebuilt the signed release APKs and installed the new version on the Pixel 7a.
+- **Not tested on the phone:** its screen had locked during the 4-minute build, so the test taps and typed link went
+  to the lock screen. The Enter key may have counted as one wrong unlock attempt. Automation was stopped.
+
+**Tokens:** request #18 in the table below.
+
 ---
 
 ## Token usage
 
 <!-- TOKENS:START (updated automatically after every reply; do not edit by hand) -->
-_Last updated: 2026-11-30 12:54_
+_Last updated: 2026-11-30 16:53_
 
 | # | Request | Model calls | Input | Cache write | Cache read | Output | Total |
 |---|---------|------------:|------:|------------:|-----------:|-------:|------:|
@@ -181,5 +222,10 @@ _Last updated: 2026-11-30 12:54_
 | 10 | (conversation summary after the context was compacted) | 55 | 110 | 165,952 | 8,023,596 | 81,476 | 8,271,134 |
 | 11 | So the current version is updated. You can just check, and just keep a... | 102 | 204 | 451,367 | 39,528,875 | 155,090 | 40,135,536 |
 | 12 | Can you do one thing? Can you create a document whenever I'm sending a... | 11 | 26 | 113,266 | 6,042,981 | 13,713 | 6,169,986 |
-| | **Session total** | 231 | 472 | 953,151 | 66,058,238 | 408,612 | 67,420,473 |
+| 13 | Can you build an APK for this also? And after building the APK, you ha... | 0 | 0 | 0 | 0 | 0 | 0 |
+| 14 | [Request interrupted by user] | 1 | 0 | 0 | 0 | 0 | 0 |
+| 15 | you can build. | 95 | 190 | 798,388 | 67,996,892 | 148,523 | 68,943,993 |
+| 16 | Can you access my phone now? Let's check once. | 6 | 12 | 2,982 | 4,970,340 | 2,124 | 4,975,458 |
+| 17 | The user opened the file d:\Personal work\Youtube Downloader Tool\WORK... | 8 | 16 | 9,679 | 6,672,655 | 2,766 | 6,685,116 |
+| | **Session total** | 341 | 690 | 1,764,200 | 145,698,125 | 562,025 | 148,025,040 |
 <!-- TOKENS:END -->

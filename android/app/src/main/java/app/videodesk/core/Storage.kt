@@ -76,6 +76,9 @@ object MediaSaver {
             "mp4", "m4v" -> "video/mp4"
             "webm" -> "video/webm"
             "mkv" -> "video/x-matroska"
+            "jpg", "jpeg" -> "image/jpeg"
+            "png" -> "image/png"
+            "webp" -> "image/webp"
             "mp3" -> "audio/mpeg"
             "m4a" -> "audio/mp4"
             "opus" -> "audio/ogg"
@@ -92,6 +95,9 @@ object MediaSaver {
         val mime = mimeFor(source.name)
         return save(context, source.name, mime, subfolder) { out -> source.inputStream().use { it.copyTo(out) } }
     }
+
+    fun saveBytes(context: Context, name: String, bytes: ByteArray, subfolder: String): Uri =
+        save(context, name, mimeFor(name), subfolder) { out -> out.write(bytes) }
 
     fun saveText(context: Context, name: String, text: String, subfolder: String): Uri =
         save(context, name, mimeFor(name), subfolder) { out -> out.write(text.toByteArray(Charsets.UTF_8)) }

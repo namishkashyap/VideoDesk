@@ -25,6 +25,7 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Search
@@ -126,10 +127,17 @@ fun HomeScreen(vm: HomeViewModel, engineReady: Boolean, onOpenAdvanced: (String?
             Spacer(Modifier.height(4.dp))
             Text(vm.infoLine, fontSize = 15.sp, color = c.textSecondary)
             if (!info.isPlaylist) {
-                Text(
-                    "View video details", color = c.brandText, fontSize = 15.sp, textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.padding(top = 8.dp).clickable { onOpenAdvanced(info.url) },
-                )
+                Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "View video details", color = c.brandText, fontSize = 15.sp, textDecoration = TextDecoration.Underline,
+                        modifier = Modifier.clickable { onOpenAdvanced(info.url) }.padding(vertical = 6.dp),
+                    )
+                    Spacer(Modifier.weight(1f))
+                    TextButton(onClick = vm::saveThumbnail, enabled = !vm.thumbSaving) {
+                        Icon(Icons.Outlined.Image, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                        Text(if (vm.thumbSaving) "Saving…" else "Save thumbnail")
+                    }
+                }
             } else {
                 Spacer(Modifier.height(12.dp))
                 PlaylistPicker(vm)

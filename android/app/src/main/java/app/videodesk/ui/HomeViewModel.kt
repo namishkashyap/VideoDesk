@@ -215,6 +215,31 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    var thumbSaving by mutableStateOf(false)
+        private set
+
+    /** Saves the video's thumbnail (largest size YouTube has) to Downloads/VideoDesk/Thumbnails. */
+    fun saveThumbnail() {
+        val i = info ?: return
+        if (i.isPlaylist || thumbSaving) return
+        error = null; message = null; savedUri = null; showProgressLink = false
+        viewModelScope.launch {
+            thumbSaving = true
+            try {
+                val (uri, mime) = app.videodesk.core.ThumbnailSaver.save(getApplication(), i)
+                savedUri = uri.toString() to mime
+                message = "Thumbnail saved to Downloads/VideoDesk/Thumbnails"
+                android.widget.Toast.makeText(getApplication(), "Thumbnail saved", android.widget.Toast.LENGTH_SHORT).show()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = e.message ?: "Couldn't save the thumbnail."
+            } finally {
+                thumbSaving = false
+            }
+        }
+    }
+
     fun clear() {
         onUrlChange("")
         applyDefaults()

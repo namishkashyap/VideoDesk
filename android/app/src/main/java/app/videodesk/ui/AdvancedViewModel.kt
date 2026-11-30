@@ -229,6 +229,11 @@ class AdvancedViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun saveThumbnail() {
+        val v = video ?: return
+        save("Saving thumbnail…") { app.videodesk.core.ThumbnailSaver.save(getApplication(), v) }
+    }
+
     private fun save(status: String, action: suspend () -> Pair<android.net.Uri, String>) {
         viewModelScope.launch {
             working = status; error = null; message = null; savedUri = null
